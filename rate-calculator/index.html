@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freelance Hourly Rate Calculator — What Should You Charge?</title>
+    <meta
+      name="description"
+      content="Free freelance rate calculator. Enter your income goal, expenses, billable hours and taxes to find the hourly rate you should actually charge. No signup."
+    />
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #fff;
+        --ink: #1a1d24;
+        --muted: #6b7280;
+        --line: #e4e7eb;
+        --brand: #0f766e;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1117;
+          --panel: #181b23;
+          --ink: #e8eaed;
+          --muted: #9aa3b2;
+          --line: #2a2f3a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .top {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .top a {
+        color: var(--brand);
+        text-decoration: none;
+        font-size: 0.85rem;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      h1 {
+        font-size: 1.55rem;
+        margin: 0.3rem 0 0.2rem;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 1.5rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.2rem;
+      }
+      label {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 0.7rem 0 0.25rem;
+      }
+      label:first-child {
+        margin-top: 0;
+      }
+      input {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0.55rem 0.65rem;
+      }
+      input:focus {
+        outline: 2px solid var(--brand);
+        outline-offset: -1px;
+        border-color: var(--brand);
+      }
+      .result {
+        background: linear-gradient(135deg, var(--brand), #0d9488);
+        color: #fff;
+        border: none;
+        text-align: center;
+      }
+      .result .big {
+        font-size: 2.6rem;
+        font-weight: 800;
+        margin: 0.2rem 0;
+      }
+      .result .unit {
+        opacity: 0.85;
+        font-size: 0.9rem;
+      }
+      .breakdown {
+        margin-top: 1rem;
+        font-size: 0.86rem;
+      }
+      .breakdown .line {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.3rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .note {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 1.2rem;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 1rem;
+        color: var(--brand);
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top"><a href="../index.html">← Freelancer Tools</a></div>
+    <div class="wrap">
+      <h1>Freelance Hourly Rate Calculator</h1>
+      <p class="sub">
+        Most freelancers undercharge. Enter your real numbers to find the rate
+        you actually need.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <label>Desired take-home income / year</label>
+          <input id="income" type="number" min="0" value="60000" />
+          <label>Annual business expenses (software, gear, etc.)</label>
+          <input id="expenses" type="number" min="0" value="6000" />
+          <label>Weeks of vacation / time off per year</label>
+          <input id="vacation" type="number" min="0" max="51" value="4" />
+          <label>Billable hours per week (not total worked)</label>
+          <input id="hours" type="number" min="1" value="25" />
+          <label>Profit margin buffer (%)</label>
+          <input id="margin" type="number" min="0" value="10" />
+          <label>Tax set-aside (%)</label>
+          <input id="tax" type="number" min="0" max="90" value="25" />
+        </div>
+
+        <div class="card result">
+          <div class="unit">You should charge about</div>
+          <div class="big" id="rate">—</div>
+          <div class="unit">per hour</div>
+          <div class="breakdown">
+            <div class="line">
+              <span>Billable weeks</span><span id="bWeeks">—</span>
+            </div>
+            <div class="line">
+              <span>Billable hours / year</span><span id="bHours">—</span>
+            </div>
+            <div class="line">
+              <span>Revenue you need / year</span><span id="gross">—</span>
+            </div>
+            <div class="line">
+              <span>Day rate (8h)</span><span id="dayRate">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">
+        How it works: (income + expenses) × (1 + margin) is grossed up for
+        taxes, then divided by your real billable hours per year. Billable hours
+        ≠ hours worked — admin, sales and breaks aren't billable, which is
+        exactly why hourly rates look "high" but aren't.
+      </p>
+
+      <a class="cta" href="../invoice-generator/index.html"
+        >Got your rate? → Create an invoice</a
+      >
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var ids = ["income", "expenses", "vacation", "hours", "margin", "tax"];
+        function num(id) {
+          return Number($(id).value) || 0;
+        }
+        function money(n) {
+          var v = (Math.round((n + Number.EPSILON) * 100) / 100).toFixed(2);
+          return "$" + v.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        function calc() {
+          var income = num("income"),
+            expenses = num("expenses"),
+            vacation = num("vacation"),
+            hours = num("hours"),
+            margin = num("margin"),
+            tax = num("tax");
+          var bWeeks = Math.max(1, 52 - vacation);
+          var bHours = Math.max(1, hours * bWeeks);
+          var baseNeed = income + expenses;
+          var withMargin = baseNeed * (1 + margin / 100);
+          var taxDiv = Math.max(0.05, 1 - tax / 100);
+          var gross = withMargin / taxDiv;
+          var rate = gross / bHours;
+          $("rate").textContent = money(rate);
+          $("bWeeks").textContent = bWeeks;
+          $("bHours").textContent = Math.round(bHours).toLocaleString();
+          $("gross").textContent = money(gross);
+          $("dayRate").textContent = money(rate * 8);
+        }
+        ids.forEach(function (id) {
+          $(id).addEventListener("input", calc);
+        });
+        calc();
+      })();
+    </script>
+  </body>
+</html>

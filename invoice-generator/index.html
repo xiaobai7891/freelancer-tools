@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Free Invoice Generator — Create & Download PDF Invoices Online
+    </title>
+    <meta
+      name="description"
+      content="Free online invoice generator. Create professional invoices in seconds and download as PDF. No signup, works offline, your data never leaves your browser."
+    />
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #fff;
+        --ink: #1a1d24;
+        --muted: #6b7280;
+        --line: #e4e7eb;
+        --brand: #2563eb;
+        --brand-ink: #fff;
+        --accent: #0f766e;
+        --danger: #dc2626;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1117;
+          --panel: #181b23;
+          --ink: #e8eaed;
+          --muted: #9aa3b2;
+          --line: #2a2f3a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header.appbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.25rem;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .appbar h1 {
+        font-size: 1.05rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .appbar .logo-badge {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--brand);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .toolbar {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        padding: 0.5rem 0.9rem;
+        border-radius: 8px;
+      }
+      button.primary {
+        background: var(--brand);
+        color: var(--brand-ink);
+        border-color: var(--brand);
+        font-weight: 600;
+      }
+      button.ghost:hover {
+        border-color: var(--brand);
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 1.25rem;
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 1.25rem;
+      }
+      @media (max-width: 900px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1rem 1.1rem;
+      }
+      .card h2 {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 0.2rem 0 0.8rem;
+      }
+      label {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0.55rem 0 0.2rem;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0.5rem 0.6rem;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 2px solid var(--brand);
+        outline-offset: -1px;
+        border-color: var(--brand);
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .items th {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        text-align: left;
+        padding: 0.3rem;
+      }
+      .items td {
+        padding: 0.2rem;
+      }
+      .items input {
+        padding: 0.4rem 0.45rem;
+      }
+      .items .num {
+        text-align: right;
+      }
+      .del {
+        color: var(--danger);
+        border: none;
+        background: transparent;
+        font-size: 1.1rem;
+        padding: 0.2rem 0.4rem;
+      }
+
+      /* ---- Invoice preview (also the print target) ---- */
+      #invoice {
+        background: #fff;
+        color: #111827;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.4rem;
+        min-height: 600px;
+      }
+      #invoice .inv-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      #invoice .brand {
+        display: flex;
+        gap: 0.9rem;
+        align-items: flex-start;
+      }
+      #invoice .brand img {
+        max-width: 120px;
+        max-height: 70px;
+        object-fit: contain;
+      }
+      #invoice h3.biz {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      #invoice .inv-title {
+        text-align: right;
+      }
+      #invoice .inv-title .big {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #111827;
+        margin: 0;
+      }
+      #invoice .meta {
+        font-size: 0.85rem;
+        color: #4b5563;
+      }
+      #invoice .parties {
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+        margin: 2rem 0 1rem;
+        flex-wrap: wrap;
+      }
+      #invoice .parties .lbl {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #9ca3af;
+        margin-bottom: 0.25rem;
+      }
+      #invoice table.lines {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      #invoice table.lines th {
+        text-align: left;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6b7280;
+        border-bottom: 2px solid #e5e7eb;
+        padding: 0.55rem 0.3rem;
+      }
+      #invoice table.lines td {
+        padding: 0.55rem 0.3rem;
+        border-bottom: 1px solid #f0f1f3;
+        font-size: 0.92rem;
+        vertical-align: top;
+      }
+      #invoice td.r,
+      #invoice th.r {
+        text-align: right;
+        white-space: nowrap;
+      }
+      #invoice .totals {
+        margin-left: auto;
+        width: 280px;
+        margin-top: 1rem;
+      }
+      #invoice .totals .line {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.35rem 0;
+        font-size: 0.9rem;
+        color: #374151;
+      }
+      #invoice .totals .grand {
+        border-top: 2px solid #111827;
+        margin-top: 0.4rem;
+        padding-top: 0.6rem;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #111827;
+      }
+      #invoice .notes {
+        margin-top: 2rem;
+        font-size: 0.82rem;
+        color: #4b5563;
+        white-space: pre-wrap;
+      }
+      #invoice .foot {
+        margin-top: 2.4rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+
+      @media print {
+        header.appbar,
+        .controls-col,
+        .printhide {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .wrap {
+          display: block;
+          padding: 0;
+          max-width: none;
+        }
+        #invoice {
+          border: none;
+          border-radius: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="appbar">
+      <h1><span class="logo-badge">₹</span> Invoice Generator</h1>
+      <div class="toolbar">
+        <button class="ghost" id="btnSample">Load sample</button>
+        <button class="ghost" id="btnReset">Reset</button>
+        <button class="primary" id="btnPrint">Download PDF</button>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- ---------- controls ---------- -->
+      <div class="controls-col">
+        <div class="card">
+          <h2>Your business</h2>
+          <label>Business / your name</label>
+          <input id="bizName" placeholder="Acme Studio" />
+          <label>Address / contact</label>
+          <textarea
+            id="bizInfo"
+            rows="3"
+            placeholder="123 Main St&#10;hello@acme.com"
+          ></textarea>
+          <label>Logo (optional)</label>
+          <input id="logo" type="file" accept="image/*" />
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+          <h2>Bill to</h2>
+          <label>Client name</label>
+          <input id="clientName" placeholder="Client Co." />
+          <label>Client address / contact</label>
+          <textarea
+            id="clientInfo"
+            rows="3"
+            placeholder="456 Market Ave&#10;billing@client.com"
+          ></textarea>
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+          <h2>Invoice details</h2>
+          <div class="row2">
+            <div>
+              <label>Invoice #</label><input id="invNo" value="INV-0001" />
+            </div>
+            <div>
+              <label>Currency</label>
+              <select id="currency">
+                <option value="$">$ USD</option>
+                <option value="€">€ EUR</option>
+                <option value="£">£ GBP</option>
+                <option value="¥">¥ JPY/CNY</option>
+                <option value="₹">₹ INR</option>
+                <option value="A$">A$ AUD</option>
+                <option value="C$">C$ CAD</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label>Issue date</label><input id="dateIssue" type="date" />
+            </div>
+            <div><label>Due date</label><input id="dateDue" type="date" /></div>
+          </div>
+          <div class="row2">
+            <div>
+              <label>Tax rate (%)</label
+              ><input id="taxRate" type="number" value="0" min="0" step="0.1" />
+            </div>
+            <div>
+              <label>Discount (%)</label
+              ><input
+                id="discRate"
+                type="number"
+                value="0"
+                min="0"
+                step="0.1"
+              />
+            </div>
+          </div>
+          <label>Notes / payment terms</label>
+          <textarea
+            id="notes"
+            rows="3"
+            placeholder="Payment due within 14 days. Bank / PayPal details here."
+          ></textarea>
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+          <h2>Line items</h2>
+          <table class="items" style="width: 100%">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th style="width: 56px">Qty</th>
+                <th style="width: 80px">Rate</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+          <button class="ghost" id="btnAddItem" style="margin-top: 0.6rem">
+            + Add item
+          </button>
+        </div>
+      </div>
+
+      <!-- ---------- preview ---------- -->
+      <div id="invoice">
+        <div class="inv-top">
+          <div class="brand">
+            <img id="pvLogo" alt="" style="display: none" />
+            <div>
+              <h3 class="biz" id="pvBiz">Your Business</h3>
+              <div class="meta" id="pvBizInfo"></div>
+            </div>
+          </div>
+          <div class="inv-title">
+            <p class="big">INVOICE</p>
+            <div class="meta" id="pvMeta"></div>
+          </div>
+        </div>
+
+        <div class="parties">
+          <div>
+            <div class="lbl">Bill to</div>
+            <div style="font-weight: 600" id="pvClient">Client</div>
+            <div class="meta" id="pvClientInfo"></div>
+          </div>
+        </div>
+
+        <table class="lines">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="r">Qty</th>
+              <th class="r">Rate</th>
+              <th class="r">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="pvLines"></tbody>
+        </table>
+
+        <div class="totals">
+          <div class="line"><span>Subtotal</span><span id="pvSub">—</span></div>
+          <div class="line" id="pvDiscLine" style="display: none">
+            <span id="pvDiscLbl">Discount</span><span id="pvDisc"></span>
+          </div>
+          <div class="line" id="pvTaxLine" style="display: none">
+            <span id="pvTaxLbl">Tax</span><span id="pvTax"></span>
+          </div>
+          <div class="line grand">
+            <span>Total</span><span id="pvTotal">—</span>
+          </div>
+        </div>
+
+        <div class="notes" id="pvNotes"></div>
+        <div class="foot">Thank you for your business.</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var LS = "invoicegen.v1";
+
+        var state = {
+          bizName: "",
+          bizInfo: "",
+          logo: "",
+          clientName: "",
+          clientInfo: "",
+          invNo: "INV-0001",
+          currency: "$",
+          dateIssue: "",
+          dateDue: "",
+          taxRate: 0,
+          discRate: 0,
+          notes: "",
+          items: [{ desc: "", qty: 1, rate: 0 }],
+        };
+
+        function money(n) {
+          var v = (Math.round((n + Number.EPSILON) * 100) / 100).toFixed(2);
+          return state.currency + v.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        function esc(s) {
+          return (s || "").replace(/[&<>]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
+          });
+        }
+
+        function computeTotals() {
+          var sub = state.items.reduce(function (a, it) {
+            return a + (Number(it.qty) || 0) * (Number(it.rate) || 0);
+          }, 0);
+          var disc = (sub * (Number(state.discRate) || 0)) / 100;
+          var taxed = ((sub - disc) * (Number(state.taxRate) || 0)) / 100;
+          return {
+            sub: sub,
+            disc: disc,
+            tax: taxed,
+            total: sub - disc + taxed,
+          };
+        }
+
+        function renderItemsForm() {
+          var tb = $("itemRows");
+          tb.innerHTML = "";
+          state.items.forEach(function (it, i) {
+            var tr = document.createElement("tr");
+            tr.innerHTML =
+              '<td><input data-i="' +
+              i +
+              '" data-k="desc" value="' +
+              esc(it.desc) +
+              '" placeholder="Design work" /></td>' +
+              '<td><input class="num" data-i="' +
+              i +
+              '" data-k="qty" type="number" min="0" step="any" value="' +
+              it.qty +
+              '" /></td>' +
+              '<td><input class="num" data-i="' +
+              i +
+              '" data-k="rate" type="number" min="0" step="any" value="' +
+              it.rate +
+              '" /></td>' +
+              '<td><button class="del" data-del="' +
+              i +
+              '" title="Remove">×</button></td>';
+            tb.appendChild(tr);
+          });
+        }
+
+        function renderPreview() {
+          $("pvBiz").textContent = state.bizName || "Your Business";
+          $("pvBizInfo").textContent = state.bizInfo;
+          $("pvClient").textContent = state.clientName || "Client";
+          $("pvClientInfo").textContent = state.clientInfo;
+          var lg = $("pvLogo");
+          if (state.logo) {
+            lg.src = state.logo;
+            lg.style.display = "block";
+          } else {
+            lg.style.display = "none";
+          }
+
+          var meta = [];
+          if (state.invNo)
+            meta.push("<div><strong># " + esc(state.invNo) + "</strong></div>");
+          if (state.dateIssue)
+            meta.push("<div>Issued: " + esc(state.dateIssue) + "</div>");
+          if (state.dateDue)
+            meta.push("<div>Due: " + esc(state.dateDue) + "</div>");
+          $("pvMeta").innerHTML = meta.join("");
+
+          var body = state.items
+            .map(function (it) {
+              var amt = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+              return (
+                "<tr><td>" +
+                esc(it.desc || "—") +
+                "</td><td class='r'>" +
+                (Number(it.qty) || 0) +
+                "</td><td class='r'>" +
+                money(Number(it.rate) || 0) +
+                "</td><td class='r'>" +
+                money(amt) +
+                "</td></tr>"
+              );
+            })
+            .join("");
+          $("pvLines").innerHTML =
+            body ||
+            "<tr><td colspan='4' style='color:#9ca3af'>No items yet</td></tr>";
+
+          var t = computeTotals();
+          $("pvSub").textContent = money(t.sub);
+          if (state.discRate > 0) {
+            $("pvDiscLine").style.display = "flex";
+            $("pvDiscLbl").textContent = "Discount (" + state.discRate + "%)";
+            $("pvDisc").textContent = "−" + money(t.disc);
+          } else $("pvDiscLine").style.display = "none";
+          if (state.taxRate > 0) {
+            $("pvTaxLine").style.display = "flex";
+            $("pvTaxLbl").textContent = "Tax (" + state.taxRate + "%)";
+            $("pvTax").textContent = money(t.tax);
+          } else $("pvTaxLine").style.display = "none";
+          $("pvTotal").textContent = money(t.total);
+          $("pvNotes").textContent = state.notes;
+        }
+
+        function render() {
+          renderPreview();
+          save();
+        }
+        function save() {
+          try {
+            localStorage.setItem(LS, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function bindField(id, key, isNum) {
+          var el = $(id);
+          if (!el) return;
+          el.addEventListener("input", function () {
+            state[key] = isNum ? Number(el.value) : el.value;
+            render();
+          });
+        }
+        [
+          "bizName",
+          "bizInfo",
+          "clientName",
+          "clientInfo",
+          "invNo",
+          "dateIssue",
+          "dateDue",
+          "notes",
+        ].forEach(function (k) {
+          bindField(k, k, false);
+        });
+        ["taxRate", "discRate"].forEach(function (k) {
+          bindField(k, k, true);
+        });
+        $("currency").addEventListener("change", function () {
+          state.currency = $("currency").value;
+          render();
+        });
+
+        $("logo").addEventListener("change", function (e) {
+          var f = e.target.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            state.logo = r.result;
+            render();
+          };
+          r.readAsDataURL(f);
+        });
+
+        $("itemRows").addEventListener("input", function (e) {
+          var t = e.target;
+          if (t.dataset.i === undefined) return;
+          var i = +t.dataset.i,
+            k = t.dataset.k;
+          state.items[i][k] = k === "desc" ? t.value : Number(t.value);
+          renderPreview();
+          save();
+        });
+        $("itemRows").addEventListener("click", function (e) {
+          if (e.target.dataset.del === undefined) return;
+          state.items.splice(+e.target.dataset.del, 1);
+          if (!state.items.length)
+            state.items.push({ desc: "", qty: 1, rate: 0 });
+          renderItemsForm();
+          render();
+        });
+        $("btnAddItem").addEventListener("click", function () {
+          state.items.push({ desc: "", qty: 1, rate: 0 });
+          renderItemsForm();
+          render();
+        });
+
+        $("btnPrint").addEventListener("click", function () {
+          window.print();
+        });
+        $("btnReset").addEventListener("click", function () {
+          if (!confirm("Clear all fields?")) return;
+          localStorage.removeItem(LS);
+          location.reload();
+        });
+        $("btnSample").addEventListener("click", function () {
+          state = {
+            bizName: "Acme Studio",
+            bizInfo:
+              "123 Main St, Springfield\nhello@acmestudio.com\n+1 555 0100",
+            logo: "",
+            clientName: "Globex Corp.",
+            clientInfo: "456 Market Ave\naccounts@globex.com",
+            invNo: "INV-0007",
+            currency: "$",
+            dateIssue: "",
+            dateDue: "",
+            taxRate: 8,
+            discRate: 5,
+            notes: "Payment due within 14 days.\nPayPal: hello@acmestudio.com",
+            items: [
+              { desc: "Brand identity design", qty: 1, rate: 1200 },
+              { desc: "Landing page (per hour)", qty: 12, rate: 85 },
+              { desc: "Stock photography", qty: 1, rate: 60 },
+            ],
+          };
+          hydrate();
+        });
+
+        function hydrate() {
+          [
+            "bizName",
+            "bizInfo",
+            "clientName",
+            "clientInfo",
+            "invNo",
+            "dateIssue",
+            "dateDue",
+            "notes",
+          ].forEach(function (k) {
+            if ($(k)) $(k).value = state[k] || "";
+          });
+          $("currency").value = state.currency;
+          $("taxRate").value = state.taxRate;
+          $("discRate").value = state.discRate;
+          renderItemsForm();
+          render();
+        }
+
+        try {
+          var saved = JSON.parse(localStorage.getItem(LS));
+          if (saved && saved.items) state = saved;
+        } catch (e) {}
+        hydrate();
+      })();
+    </script>
+  </body>
+</html>

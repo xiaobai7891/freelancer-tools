@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Free Freelancer Tools — Invoice Generator, Rate Calculator & More
+    </title>
+    <meta
+      name="description"
+      content="A free suite of tools for freelancers and small businesses: create invoices, calculate your hourly rate, and more. No signup, works in your browser."
+    />
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #fff;
+        --ink: #1a1d24;
+        --muted: #6b7280;
+        --line: #e4e7eb;
+        --brand: #2563eb;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1117;
+          --panel: #181b23;
+          --ink: #e8eaed;
+          --muted: #9aa3b2;
+          --line: #2a2f3a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .hero {
+        text-align: center;
+        padding: 3.5rem 1.25rem 2rem;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+        margin: 0 0 0.5rem;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 1.25rem 4rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.1rem;
+        margin-top: 1.5rem;
+      }
+      .tool {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.4rem 1.5rem;
+        transition:
+          transform 0.12s,
+          border-color 0.12s;
+      }
+      .tool:hover {
+        transform: translateY(-3px);
+        border-color: var(--brand);
+      }
+      .tool .ico {
+        font-size: 1.7rem;
+      }
+      .tool h2 {
+        font-size: 1.15rem;
+        margin: 0.6rem 0 0.3rem;
+      }
+      .tool p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .tool.soon {
+        opacity: 0.6;
+      }
+      .tool.soon .tag {
+        font-size: 0.7rem;
+        color: var(--brand);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+        padding: 2rem 1rem;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h1>Free Tools for Freelancers</h1>
+      <p>
+        Simple, fast tools to run your freelance business — no signup, no
+        upload, everything runs in your browser.
+      </p>
+    </div>
+    <div class="wrap">
+      <div class="grid">
+        <a class="tool" href="invoice-generator/index.html">
+          <div class="ico">🧾</div>
+          <h2>Invoice Generator</h2>
+          <p>
+            Create a professional invoice and download it as a PDF in under a
+            minute.
+          </p>
+        </a>
+        <a class="tool" href="rate-calculator/index.html">
+          <div class="ico">💰</div>
+          <h2>Hourly Rate Calculator</h2>
+          <p>
+            Find out what you should actually charge based on your income goal
+            and real billable hours.
+          </p>
+        </a>
+        <div class="tool soon">
+          <div class="ico">📄</div>
+          <span class="tag">Coming soon</span>
+          <h2>Quote / Estimate Maker</h2>
+          <p>Send polished quotes that convert into invoices.</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      Free forever · Your data never leaves your device · Built for freelancers.
+    </footer>
+  </body>
+</html>
